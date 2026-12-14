@@ -9,24 +9,23 @@ import '../../../movies/domain/entities/movie_list_query.dart';
 import '../../../movies/domain/movie_failure.dart';
 import '../../../movies/presentation/providers/movies_controller.dart';
 import '../../../movies/presentation/utils/movie_failure_localization.dart';
+import '../../../movies/presentation/widgets/movie_grid_card.dart';
 import '../widgets/explore_genre_chip.dart';
-import '../widgets/explore_movie_card.dart';
 
 /// Figma Browse frame `50:462`, used as the app's Explore tab.
 ///
 /// The top genre buttons query YTS while preserving the original Figma layout.
 class ExploreScreen extends StatefulWidget {
-  const ExploreScreen({super.key, this.moviesController});
+  const ExploreScreen({super.key, required this.moviesController});
 
-  final MoviesController? moviesController;
+  final MoviesController moviesController;
 
   @override
   State<ExploreScreen> createState() => ExploreScreenState();
 }
 
 class ExploreScreenState extends State<ExploreScreen> {
-  late final MoviesController _moviesController =
-      widget.moviesController ?? MoviesDependencies.controller;
+  late final MoviesController _moviesController = widget.moviesController;
 
   // Figma shows the first genre selected by default.
   int _selectedGenreIndex = 0;
@@ -229,7 +228,7 @@ class ExploreScreenState extends State<ExploreScreen> {
                         ),
                         itemBuilder: (context, index) {
                           final movie = _movies[index];
-                          return ExploreMovieCard(
+                          return MovieGridCard(
                             key: Key('explore_movie_slot_$index'),
                             movie: movie,
                             index: index,

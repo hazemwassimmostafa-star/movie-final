@@ -1,6 +1,3 @@
-import '../../data/datasources/firebase_auth_data_source.dart';
-import '../../data/datasources/firestore_user_data_source.dart';
-import '../../data/repositories/auth_repository_impl.dart';
 import '../../domain/entities/auth_user.dart';
 import '../../domain/usecases/email_login.dart';
 import '../../domain/usecases/google_login.dart';
@@ -10,33 +7,19 @@ import '../../domain/usecases/send_password_reset.dart';
 import '../../domain/usecases/sign_out.dart';
 
 class AuthController {
-  AuthController._({
-    required this._login,
-    required this._googleLogin,
-    required this._register,
-    required this._observeAuthState,
-    required this._sendPasswordReset,
-    required this._signOut,
-  });
-
-  factory AuthController.firebase() => _shared;
-
-  static final AuthController _shared = AuthController._build();
-
-  static AuthController _build() {
-    final repository = AuthRepositoryImpl(
-      FirebaseAuthDataSourceImpl(),
-      FirestoreUserDataSourceImpl(),
-    );
-    return AuthController._(
-      login: EmailLogin(repository),
-      googleLogin: GoogleLogin(repository),
-      register: RegisterUser(repository),
-      observeAuthState: ObserveAuthState(repository),
-      sendPasswordReset: SendPasswordReset(repository),
-      signOut: SignOut(repository),
-    );
-  }
+  const AuthController({
+    required EmailLogin login,
+    required GoogleLogin googleLogin,
+    required RegisterUser register,
+    required ObserveAuthState observeAuthState,
+    required SendPasswordReset sendPasswordReset,
+    required SignOut signOut,
+  }) : _login = login,
+       _googleLogin = googleLogin,
+       _register = register,
+       _observeAuthState = observeAuthState,
+       _sendPasswordReset = sendPasswordReset,
+       _signOut = signOut;
 
   final EmailLogin _login;
   final GoogleLogin _googleLogin;

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../di/app_dependencies.dart';
 import '../../core/widgets/app_bottom_navigation_bar.dart';
 import '../../features/authentication/presentation/providers/auth_controller.dart';
 import '../../features/explore/presentation/screens/explore_screen.dart';
@@ -53,6 +54,15 @@ class _MainShellState extends State<MainShell> {
 
   String? _pendingGenre;
 
+  late final MoviesController _moviesController =
+      widget.moviesController ?? AppDependencies.moviesController;
+  late final WatchlistController _watchlistController =
+      widget.watchlistController ?? AppDependencies.watchlistController;
+  late final ProfileController _profileController =
+      widget.profileController ?? AppDependencies.profileController;
+  late final AuthController _authController =
+      widget.authController ?? AppDependencies.authController;
+
   @override
   void initState() {
     super.initState();
@@ -63,24 +73,24 @@ class _MainShellState extends State<MainShell> {
     if (!_createdTabs.add(index)) return;
     _pages[index] = switch (index) {
       AppBottomNavigationBar.homeIndex => HomeScreen(
-        moviesController: widget.moviesController,
+        moviesController: _moviesController,
         onExploreRequested: () => _showExploreGenre('Action'),
       ),
       AppBottomNavigationBar.vectorIndex => SearchScreen(
-        moviesController: widget.moviesController,
+        moviesController: _moviesController,
       ),
       AppBottomNavigationBar.exploreIndex => ExploreScreen(
         key: _exploreKey,
-        moviesController: widget.moviesController,
+        moviesController: _moviesController,
       ),
       // Profile loads its own data on first creation. Passing
       // `autoLoadData: false` left the first visit spinning forever because
       // nothing called `refreshProfile()` until the tab was tapped again.
       AppBottomNavigationBar.profileIndex => ProfileScreen(
         key: _profileKey,
-        watchlistController: widget.watchlistController,
-        profileController: widget.profileController,
-        authController: widget.authController,
+        watchlistController: _watchlistController,
+        profileController: _profileController,
+        authController: _authController,
       ),
       _ => const SizedBox.shrink(),
     };

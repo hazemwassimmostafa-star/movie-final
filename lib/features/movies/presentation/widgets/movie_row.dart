@@ -1,11 +1,9 @@
 import 'package:flutter/material.dart';
 
-import '../../../movies/domain/entities/movie.dart';
-import '../../../movies/presentation/widgets/movie_poster_image.dart';
+import '../../domain/entities/movie.dart';
+import 'movie_poster_image.dart';
 
-/// Horizontally scrollable movie cards.
-///
-/// Reusing the supplied card assets is intentional for this UI-only pass.
+/// Horizontally scrollable movie cards shared by movie presentation screens.
 class MovieRow extends StatelessWidget {
   const MovieRow({
     super.key,

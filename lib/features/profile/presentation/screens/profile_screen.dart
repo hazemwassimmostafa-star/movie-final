@@ -27,15 +27,15 @@ import '../widgets/profile_stat.dart';
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({
     super.key,
-    this.watchlistController,
-    this.profileController,
-    this.authController,
+    required this.watchlistController,
+    required this.profileController,
+    required this.authController,
     this.autoLoadData = true,
   });
 
-  final WatchlistController? watchlistController;
-  final ProfileController? profileController;
-  final AuthController? authController;
+  final WatchlistController watchlistController;
+  final ProfileController profileController;
+  final AuthController authController;
   final bool autoLoadData;
 
   @override
@@ -47,11 +47,9 @@ class ProfileScreenState extends State<ProfileScreen> {
   static const Color _danger = Color(0xFFE53935);
 
   late final WatchlistController _watchlistController =
-      widget.watchlistController ?? WatchlistDependencies.controller;
-  late final ProfileController _profileController =
-      widget.profileController ?? ProfileDependencies.controller;
-  late final AuthController _authController =
-      widget.authController ?? AuthController.firebase();
+      widget.watchlistController;
+  late final ProfileController _profileController = widget.profileController;
+  late final AuthController _authController = widget.authController;
 
   StreamSubscription<List<Movie>>? _watchlistSubscription;
   StreamSubscription<UserProfile>? _profileSubscription;

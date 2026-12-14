@@ -6,7 +6,6 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/layout/app_layout.dart';
 import '../../../../core/localization/localization_extensions.dart';
 import '../../../../core/theme/app_colors.dart';
-import '../../../home/presentation/widgets/movie_row.dart';
 import '../../../watchlist/domain/watchlist_failure.dart';
 import '../../../watchlist/presentation/providers/watchlist_controller.dart';
 import '../../../watchlist/presentation/utils/watchlist_failure_localization.dart';
@@ -14,29 +13,29 @@ import '../../domain/entities/movie.dart';
 import '../../domain/movie_failure.dart';
 import '../providers/movies_controller.dart';
 import '../utils/movie_failure_localization.dart';
+import '../widgets/movie_row.dart';
 import '../widgets/movie_poster_image.dart';
 
 class MovieDetailsScreen extends StatefulWidget {
   const MovieDetailsScreen({
     super.key,
     required this.movieId,
-    this.moviesController,
-    this.watchlistController,
+    required this.moviesController,
+    required this.watchlistController,
   });
 
   final int movieId;
-  final MoviesController? moviesController;
-  final WatchlistController? watchlistController;
+  final MoviesController moviesController;
+  final WatchlistController watchlistController;
 
   @override
   State<MovieDetailsScreen> createState() => _MovieDetailsScreenState();
 }
 
 class _MovieDetailsScreenState extends State<MovieDetailsScreen> {
-  late final MoviesController _moviesController =
-      widget.moviesController ?? MoviesDependencies.controller;
+  late final MoviesController _moviesController = widget.moviesController;
   late final WatchlistController _watchlistController =
-      widget.watchlistController ?? WatchlistDependencies.controller;
+      widget.watchlistController;
 
   Movie? _movie;
   List<Movie> _suggestions = const [];

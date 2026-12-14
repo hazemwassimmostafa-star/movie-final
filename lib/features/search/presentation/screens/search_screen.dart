@@ -6,25 +6,24 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/layout/app_layout.dart';
 import '../../../../core/localization/localization_extensions.dart';
 import '../../../../core/theme/app_colors.dart';
-import '../../../explore/presentation/widgets/explore_movie_card.dart';
 import '../../../movies/domain/entities/movie.dart';
 import '../../../movies/domain/entities/movie_list_query.dart';
 import '../../../movies/domain/movie_failure.dart';
 import '../../../movies/presentation/providers/movies_controller.dart';
 import '../../../movies/presentation/utils/movie_failure_localization.dart';
+import '../../../movies/presentation/widgets/movie_grid_card.dart';
 
 class SearchScreen extends StatefulWidget {
-  const SearchScreen({super.key, this.moviesController});
+  const SearchScreen({super.key, required this.moviesController});
 
-  final MoviesController? moviesController;
+  final MoviesController moviesController;
 
   @override
   State<SearchScreen> createState() => _SearchScreenState();
 }
 
 class _SearchScreenState extends State<SearchScreen> {
-  late final MoviesController _moviesController =
-      widget.moviesController ?? MoviesDependencies.controller;
+  late final MoviesController _moviesController = widget.moviesController;
   final TextEditingController _searchController = TextEditingController();
 
   Timer? _debounce;
@@ -226,7 +225,7 @@ class _SearchScreenState extends State<SearchScreen> {
                       ),
                       itemBuilder: (context, index) {
                         final movie = _movies[index];
-                        return ExploreMovieCard(
+                        return MovieGridCard(
                           key: Key('search_movie_${movie.id}'),
                           movie: movie,
                           index: index,

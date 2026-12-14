@@ -17,12 +17,12 @@ import '../widgets/profile_avatar.dart';
 class EditProfileScreen extends StatefulWidget {
   const EditProfileScreen({
     super.key,
-    this.profileController,
-    this.authController,
+    required this.profileController,
+    required this.authController,
   });
 
-  final ProfileController? profileController;
-  final AuthController? authController;
+  final ProfileController profileController;
+  final AuthController authController;
 
   @override
   State<EditProfileScreen> createState() => _EditProfileScreenState();
@@ -36,11 +36,9 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   final _nameController = TextEditingController();
   final _phoneController = TextEditingController();
 
-  late final ProfileController _profileController =
-      widget.profileController ?? ProfileDependencies.controller;
+  late final ProfileController _profileController = widget.profileController;
 
-  late final AuthController _authController =
-      widget.authController ?? AuthController.firebase();
+  late final AuthController _authController = widget.authController;
 
   StreamSubscription<UserProfile>? _profileSubscription;
   UserProfile? _profile;

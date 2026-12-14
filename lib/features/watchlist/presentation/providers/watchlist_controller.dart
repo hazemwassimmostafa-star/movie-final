@@ -1,6 +1,4 @@
 import '../../../movies/domain/entities/movie.dart';
-import '../../data/datasources/firestore_watchlist_data_source.dart';
-import '../../data/repositories/watchlist_repository_impl.dart';
 import '../../domain/usecases/observe_saved_movie.dart';
 import '../../domain/usecases/observe_watchlist.dart';
 import '../../domain/usecases/toggle_watchlist_movie.dart';
@@ -14,22 +12,11 @@ abstract interface class WatchlistController {
 }
 
 class WatchlistControllerImpl implements WatchlistController {
-  const WatchlistControllerImpl._(
+  const WatchlistControllerImpl(
     this._observeWatchlist,
     this._observeSavedMovie,
     this._toggleWatchlistMovie,
   );
-
-  factory WatchlistControllerImpl.firebase() {
-    final repository = WatchlistRepositoryImpl(
-      FirestoreWatchlistDataSourceImpl(),
-    );
-    return WatchlistControllerImpl._(
-      ObserveWatchlist(repository),
-      ObserveSavedMovie(repository),
-      ToggleWatchlistMovie(repository),
-    );
-  }
 
   final ObserveWatchlist _observeWatchlist;
   final ObserveSavedMovie _observeSavedMovie;
@@ -43,9 +30,4 @@ class WatchlistControllerImpl implements WatchlistController {
 
   @override
   Future<bool> toggle(Movie movie) => _toggleWatchlistMovie(movie);
-}
-
-abstract final class WatchlistDependencies {
-  static final WatchlistController controller =
-      WatchlistControllerImpl.firebase();
 }

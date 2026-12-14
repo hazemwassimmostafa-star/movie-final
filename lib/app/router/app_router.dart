@@ -1,8 +1,8 @@
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 
+import '../di/app_dependencies.dart';
 import '../shell/main_shell.dart';
-import '../../features/authentication/presentation/providers/auth_controller.dart';
 import '../../features/authentication/presentation/providers/auth_session_controller.dart';
 import '../../features/authentication/presentation/screens/auth_loading_screen.dart';
 import '../../features/authentication/presentation/screens/forgot_password_screen.dart';
@@ -15,7 +15,7 @@ import '../../features/profile/presentation/screens/edit_profile_screen.dart';
 
 abstract final class AppRouter {
   static final AuthSessionController _authSession = AuthSessionController(
-    AuthController.firebase(),
+    AppDependencies.authController,
   );
 
   static final GoRouter router = GoRouter(
@@ -28,30 +28,41 @@ abstract final class AppRouter {
         builder: (context, state) => const AuthLoadingScreen(),
       ),
       GoRoute(path: '/', builder: (context, state) => const OnboardingScreen()),
-      GoRoute(path: '/login', builder: (context, state) => const LoginScreen()),
+      GoRoute(
+        path: '/login',
+        builder: (context, state) =>
+            LoginScreen(authController: AppDependencies.authController),
+      ),
       GoRoute(
         path: '/forgot-password',
         builder: (context, state) {
           final initialEmail = state.extra;
           return ForgotPasswordScreen(
             initialEmail: initialEmail is String ? initialEmail : '',
+            authController: AppDependencies.authController,
           );
         },
       ),
       GoRoute(
         path: '/register',
-        builder: (context, state) => const RegisterScreen(),
+        builder: (context, state) =>
+            RegisterScreen(authController: AppDependencies.authController),
       ),
       GoRoute(path: '/home', builder: (context, state) => const MainShell()),
       GoRoute(
         path: '/movie/:movieId',
         builder: (context, state) => MovieDetailsScreen(
           movieId: int.tryParse(state.pathParameters['movieId'] ?? '') ?? 0,
+          moviesController: AppDependencies.moviesController,
+          watchlistController: AppDependencies.watchlistController,
         ),
       ),
       GoRoute(
         path: '/edit-profile',
-        builder: (context, state) => const EditProfileScreen(),
+        builder: (context, state) => EditProfileScreen(
+          profileController: AppDependencies.profileController,
+          authController: AppDependencies.authController,
+        ),
       ),
     ],
   );

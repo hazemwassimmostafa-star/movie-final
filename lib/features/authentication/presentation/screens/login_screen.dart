@@ -16,9 +16,9 @@ import '../widgets/language_toggle.dart';
 import '../widgets/play_logo_painter.dart';
 
 class LoginScreen extends StatefulWidget {
-  const LoginScreen({super.key, this.authController});
+  const LoginScreen({super.key, required this.authController});
 
-  final AuthController? authController;
+  final AuthController authController;
 
   @override
   State<LoginScreen> createState() => _LoginScreenState();
@@ -28,8 +28,7 @@ class _LoginScreenState extends State<LoginScreen> {
   final formKey = GlobalKey<FormState>();
   final email = TextEditingController();
   final password = TextEditingController();
-  late final AuthController _authController =
-      widget.authController ?? AuthController.firebase();
+  late final AuthController _authController = widget.authController;
 
   bool _isLoading = false;
   bool _isGoogleLoading = false;

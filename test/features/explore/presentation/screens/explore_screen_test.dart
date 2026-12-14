@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:movie_app/features/explore/presentation/screens/explore_screen.dart';
 import 'package:movie_app/features/explore/presentation/widgets/explore_genre_chip.dart';
-import 'package:movie_app/features/explore/presentation/widgets/explore_movie_card.dart';
+import 'package:movie_app/features/movies/presentation/widgets/movie_grid_card.dart';
 
 import '../../../../helpers/fake_movies_controller.dart';
 import '../../../../helpers/localized_test_app.dart';
@@ -36,7 +36,7 @@ void main() {
     expect(find.text('Biography'), findsOneWidget);
 
     // Figma 2 x 2 poster grid now contains real entity values.
-    expect(find.byType(ExploreMovieCard), findsNWidgets(4));
+    expect(find.byType(MovieGridCard), findsNWidgets(4));
     for (final index in [0, 1, 2, 3]) {
       expect(find.byKey(Key('explore_movie_slot_$index')), findsOneWidget);
       expect(find.byKey(Key('explore_rating_slot_$index')), findsOneWidget);

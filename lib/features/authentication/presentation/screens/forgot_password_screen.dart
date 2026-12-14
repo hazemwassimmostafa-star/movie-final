@@ -17,11 +17,11 @@ class ForgotPasswordScreen extends StatefulWidget {
   const ForgotPasswordScreen({
     super.key,
     this.initialEmail = '',
-    this.authController,
+    required this.authController,
   });
 
   final String initialEmail;
-  final AuthController? authController;
+  final AuthController authController;
 
   @override
   State<ForgotPasswordScreen> createState() => _ForgotPasswordScreenState();
@@ -29,8 +29,7 @@ class ForgotPasswordScreen extends StatefulWidget {
 
 class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   final _formKey = GlobalKey<FormState>();
-  late final AuthController _authController =
-      widget.authController ?? AuthController.firebase();
+  late final AuthController _authController = widget.authController;
   late final TextEditingController _emailController;
 
   bool _isLoading = false;

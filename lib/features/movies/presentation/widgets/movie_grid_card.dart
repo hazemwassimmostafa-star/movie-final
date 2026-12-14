@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_colors.dart';
-import '../../../movies/domain/entities/movie.dart';
-import '../../../movies/presentation/widgets/movie_poster_image.dart';
+import '../../domain/entities/movie.dart';
+import 'movie_poster_image.dart';
 
 /// Movie card retaining the Figma Browse footprint (189 x 279 design pixels).
-class ExploreMovieCard extends StatelessWidget {
-  const ExploreMovieCard({
+class MovieGridCard extends StatelessWidget {
+  const MovieGridCard({
     super.key,
     required this.movie,
     required this.index,

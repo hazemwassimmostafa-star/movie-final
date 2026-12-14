@@ -5,8 +5,8 @@ import 'package:movie_app/core/layout/app_layout.dart';
 import 'package:movie_app/features/home/presentation/screens/home_screen.dart';
 import 'package:movie_app/features/home/presentation/widgets/home_carousel.dart';
 import 'package:movie_app/features/home/presentation/widgets/home_hero.dart';
-import 'package:movie_app/features/home/presentation/widgets/movie_row.dart';
 import 'package:movie_app/features/home/presentation/widgets/section_heading.dart';
+import 'package:movie_app/features/movies/presentation/widgets/movie_row.dart';
 
 import '../../../../helpers/fake_movies_controller.dart';
 import '../../../../helpers/localized_test_app.dart';

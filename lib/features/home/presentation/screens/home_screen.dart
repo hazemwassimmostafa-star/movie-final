@@ -9,15 +9,19 @@ import '../../../movies/domain/entities/movie_list_query.dart';
 import '../../../movies/domain/movie_failure.dart';
 import '../../../movies/presentation/providers/movies_controller.dart';
 import '../../../movies/presentation/utils/movie_failure_localization.dart';
+import '../../../movies/presentation/widgets/movie_row.dart';
 import '../widgets/home_hero.dart';
-import '../widgets/movie_row.dart';
 import '../widgets/section_heading.dart';
 
 /// Figma Home frame 47:1248, rebuilt as a real scrollable page.
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key, this.moviesController, this.onExploreRequested});
+  const HomeScreen({
+    super.key,
+    required this.moviesController,
+    this.onExploreRequested,
+  });
 
-  final MoviesController? moviesController;
+  final MoviesController moviesController;
   final VoidCallback? onExploreRequested;
 
   @override
@@ -25,8 +29,7 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  late final MoviesController _moviesController =
-      widget.moviesController ?? MoviesDependencies.controller;
+  late final MoviesController _moviesController = widget.moviesController;
 
   List<Movie> _featuredMovies = const [];
   List<Movie> _actionMovies = const [];

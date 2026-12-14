@@ -15,9 +15,9 @@ import '../widgets/auth_field.dart';
 import '../widgets/language_toggle.dart';
 
 class RegisterScreen extends StatefulWidget {
-  const RegisterScreen({super.key, this.authController});
+  const RegisterScreen({super.key, required this.authController});
 
-  final AuthController? authController;
+  final AuthController authController;
 
   @override
   State<RegisterScreen> createState() => _RegisterScreenState();
@@ -32,8 +32,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   final confirm = TextEditingController();
   final phone = TextEditingController();
 
-  late final AuthController _authController =
-      widget.authController ?? AuthController.firebase();
+  late final AuthController _authController = widget.authController;
 
   final PageController _avatarController = PageController(
     initialPage: 4,
